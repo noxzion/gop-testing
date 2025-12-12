@@ -1,0 +1,18 @@
+[package]
+name = "uefi-test"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+uefi = { version = "0.36.1", features = ["alloc", "logger"] }
+uefi-raw = "0.13.0"
+embedded-graphics = "0.8"
+noto-sans-mono-bitmap = { version = "0.3", default-features = false, features = ["regular", "size_16"] }
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+lto = true
+opt-level = "z"

@@ -1,0 +1,15 @@
+[build]
+target = "x86_64-unknown-uefi"
+
+[unstable]
+build-std = ["core", "compiler_builtins", "alloc"]
+build-std-features = ["compiler-builtins-mem"]
+
+[target.x86_64-unknown-uefi]
+runner = "qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd -net none"
+
+[target.aarch64-unknown-uefi]
+runner = "qemu-system-aarch64 -M virt -cpu cortex-a57 -bios /usr/share/AAVMF/AAVMF_CODE.fd -net none"
+
+[target.i686-unknown-uefi]
+runner = "qemu-system-i386 -bios /usr/share/ovmf/OVMF.fd -net none"
