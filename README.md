@@ -10,7 +10,7 @@ mkdir -p esp/EFI/BOOT
 cp target/x86_64-unknown-uefi/release/uefi-test.efi esp/EFI/BOOT/BOOTX64.EFI
 ```
 
-### 3. Запуск
+### 2. Запуск
 
 ```powershell
 qemu-system-x86_64 -bios OVMF.fd -drive format=raw,file=fat:rw:esp -m 256M -net none -serial stdio
